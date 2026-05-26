@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Traffic Officer Login • HELMO</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="auth-bg">
+  <div class="page">
+    <div class="login-wrap">
+      <div class="login-card glass light">
+        <div class="login-top">
+          <div class="role-chip"><i class="fa-solid fa-user-shield"></i> Officer</div>
+          <a class="close-link" href="login-select.html" aria-label="Close">×</a>
+        </div>
+
+        <h1 class="login-title">Officer Login</h1>
+        <p class="login-subtitle">Sign in to access your dashboard.</p>
+
+        <div class="alert" id="msg" style="display:none; margin-top:1rem"></div>
+
+        <form class="login-form" data-auth="login">
+          <div class="field">
+            <label>Officer ID</label>
+            <input class="input" name="officerId" placeholder="Officer ID"/>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input class="input" name="password" placeholder="Password" type="password"/>
+          </div>
+
+          <div class="login-actions">
+            <a class="link" data-forgot-officer="" href="#">Forgot Password?</a>
+          </div>
+
+          <button class="btn btn-green login-btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+
+          <div class="login-bottom">
+            <a class="mini" href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a class="small-link" href="officer-register.html">Register</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/officer-auth.js"></script>
+
+<div class="modal" id="officerForgotModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="officerForgotModal"></div>
+  <div class="modal-dialog glass light" role="dialog" aria-modal="true" aria-labelledby="officerForgotTitle">
+    <div class="modal-header">
+      <h3 id="officerForgotTitle">Forgot Password</h3>
+      <button type="button" class="icon-btn" data-close="officerForgotModal" aria-label="Close">×</button>
+    </div>
+    <p class="muted" style="margin-top:.25rem">
+      Please check your registered email to reset your password. An OTP will be sent to your official email address.
+    </p>
+
+    <div class="grid-2" style="margin-top: .9rem">
+      <div class="field">
+        <label>Officer ID</label>
+        <input class="input" id="ofpOfficerId" placeholder="Enter Officer ID" type="text"/>
+      </div>
+      <div class="field">
+        <label>Official Email</label>
+        <input class="input" id="ofpEmail" placeholder="name@department.gov.in" type="email"/>
+      </div>
+    </div>
+
+    <div id="officerOtpMsg" class="alert success" style="display:none; margin-top:.75rem"></div>
+
+    <button class="btn btn-green" id="sendOfficerOtpBtn" type="button" style="width:100%; margin-top:.85rem">
+      <i class="fa-solid fa-paper-plane"></i> Send OTP to Email
+    </button>
+
+    <div class="divider" style="margin: 1rem 0"></div>
+
+    <div class="field">
+      <label>Enter OTP</label>
+      <input class="input" type="text" id="ofpOtp" placeholder="6-digit OTP" maxlength="6"/>
+      <div class="hint">After receiving the OTP, enter it here to continue.</div>
+    </div>
+
+    <button class="btn btn-green" id="verifyOfficerOtpBtn" type="button" style="width:100%; margin-top:.85rem">
+      <i class="fa-solid fa-key"></i> Verify OTP
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

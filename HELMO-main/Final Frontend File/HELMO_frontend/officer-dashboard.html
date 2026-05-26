@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Traffic Officer Dashboard • HELMO</title>
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+
+</head>
+<body class="auth-bg">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo logo-img"><img src="assets/images/traffic-officer.png" alt="Officer Logo"/></div>
+        <div>
+          <div class="title">Officer Portal</div>
+          <div class="meta">HELMO</div>
+        </div>
+      </div>
+
+      <div class="nav-title">Menu</div>
+      <nav class="nav">
+        <a href="#" data-section="home" class="active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#" data-section="profile"><i class="fa-solid fa-id-card"></i> Profile</a>
+        <a href="#" data-section="today"><i class="fa-solid fa-video"></i> Detection Upload</a>
+      </nav>
+
+      <div class="logout">
+        <button class="btn secondary" data-logout style="width:100%"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+
+      <div class="footer-note"><i class="fa-solid fa-lock"></i> Protected by secure login (demo)</div>
+    </aside>
+
+    <main class="main">
+      <div class="main-head">
+        <div>
+          <h1 data-page-title>Home</h1>
+          <p data-page-desc>Monitor detections, review summaries and take quick actions.</p>
+        </div>
+        <div class="user-pill">
+          <div class="avatar" data-officer-avatar><i class="fa-solid fa-user-shield"></i></div>
+          <div>
+            <div class="name" data-name>Officer</div>
+            <div class="sub" data-sub>Officer ID • —</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section active" id="home">
+        <div class="kpi-grid">
+          <div class="kpi glass">
+            <div class="label">Uploads <span class="pill good"><i class="fa-solid fa-cloud-arrow-up"></i></span></div>
+            <div class="value" data-kpi-uploads>0</div>
+            <div class="hint">Videos processed today</div>
+          </div>
+          <div class="kpi glass">
+            <div class="label">Helmet Violations <span class="pill bad"><i class="fa-solid fa-helmet-safety"></i></span></div>
+            <div class="value" data-kpi-helmet>0</div>
+            <div class="hint">Detected today</div>
+          </div>
+          <div class="kpi glass">
+            <div class="label">Plate Detections <span class="pill warn"><i class="fa-solid fa-id-card"></i></span></div>
+            <div class="value" data-kpi-plates>0</div>
+            <div class="hint">Number plates read</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Quick Actions</h3>
+            <p>Common workflows for traffic officers.</p>
+            <div style="display:flex; gap:.65rem; flex-wrap:wrap; margin-top:.8rem">
+              <a class="btn" href="#" onclick="document.querySelector('[data-section=today]').click(); return false;"><i class="fa-solid fa-video"></i> Upload Video</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="section" id="profile">
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Officer Details</h3>
+            <p>Update your profile information and upload a profile photo (demo).</p>
+            <div style="margin-top:.8rem; display:flex; gap:1rem; align-items:center">
+              <div class="avatar" data-officer-avatar style="width:56px;height:56px"><i class="fa-solid fa-user-shield"></i></div>
+              <div>
+                <div style="font-weight:900; font-size:1.15rem" data-name>Officer</div>
+                <div style="color:rgba(255,255,255,.7)" id="of_email_view">—</div>
+              </div>
+            </div>
+
+            <div class="divider" style="margin: 1rem 0"></div>
+
+            <div class="field">
+              <label>Upload Officer Photo</label>
+              <input class="input" id="officerPhotoInput" type="file" accept="image/*"/>
+              <div class="hint">This will show in the top-right avatar and inside this profile card.</div>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <h3>Profile Form</h3>
+            <p>These fields are stored locally for demo (frontend-only).</p>
+
+            <form id="officerProfileForm" style="margin-top:1rem">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Full Name</label>
+                  <input class="input" id="op_name" placeholder="Officer name"/>
+                </div>
+                <div class="field">
+                  <label>Officer ID</label>
+                  <input class="input" id="op_id" placeholder="e.g., OF12345"/>
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <input class="input" id="op_email" type="email" placeholder="name@example.com"/>
+                </div>
+                <div class="field">
+                  <label>Department</label>
+                  <input class="input" id="op_dept" placeholder="Traffic Police"/>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.9rem">
+                <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+                <button class="btn secondary" type="button" id="op_reset"><i class="fa-solid fa-arrow-rotate-left"></i> Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Detection -->
+      <section class="section" id="today">
+        <!-- Upload Form -->
+        <div class="card glass">
+          <h3><i class="fa-solid fa-upload"></i> Upload Video for Detection</h3>
+          <p>Select a video file to detect helmets and license plates.</p>
+          <form id="uploadForm" style="margin-top:1rem">
+            <div class="field">
+              <label>Choose Video File (MP4, AVI, MOV, MKV)</label>
+              <input class="input" id="videoFile" type="file" accept="video/*" required/>
+            </div>
+            <button class="btn" type="submit"><i class="fa-solid fa-play"></i> Detect Violations</button>
+            <div class="mini" style="margin-top:.75rem">Backend will process and detect helmets/plates. Processing takes 30-120 seconds.</div>
+          </form>
+        </div>
+
+        <!-- Video Player + Detection Results (Side by Side) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+          
+          <!-- LEFT: Uploaded Video Player -->
+          <div class="card glass">
+            <h3><i class="fa-solid fa-video"></i> Input Video (As Uploaded)</h3>
+            <div id="videoPlayerContainer" style="margin-top: 1rem; display: none;">
+              <video id="detectionVideo" style="width: 100%; border-radius: 8px; background: #000; max-height: 400px;" controls preload="auto">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div id="noVideoMessage" style="padding: 3rem 1.5rem; text-align: center; color: rgba(255,255,255,.5); background: rgba(0,0,0,.2); border-radius: 8px;">
+              <i class="fa-solid fa-film" style="font-size: 2.5rem; display: block; margin-bottom: 1rem; opacity: 0.3;"></i>
+              <p><strong>No video uploaded yet</strong></p>
+              <p style="font-size: 0.9rem;">Upload a video above to see it here</p>
+            </div>
+          </div>
+
+          <!-- CENTER-RIGHT: Detected/Output Video -->
+          <div class="card glass">
+            <h3><i class="fa-solid fa-magnifying-glass"></i> Detected Video (Helmet & Plate Marks)</h3>
+            <div id="detectedVideoContainer" style="margin-top: 1rem; display: none; background: #000; padding: 1rem; border-radius: 8px;">
+              <video id="detectedOutputVideo" style="width: 100%; height: auto; min-height: 300px; border-radius: 8px; background: #000; display: block;" controls controlsList="nodownload" crossorigin="anonymous">
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div id="noDetectedVideoMessage" style="padding: 3rem 1.5rem; text-align: center; color: rgba(255,255,255,.5); background: rgba(0,0,0,.2); border-radius: 8px;">
+              <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 2.5rem; display: block; margin-bottom: 1rem; opacity: 0.3;"></i>
+              <p><strong>Waiting for detection...</strong></p>
+              <p style="font-size: 0.9rem;">Upload video and wait for processing</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Detection Results Below Both Videos -->
+        <div id="summaryBox" style="margin-top: 1.5rem;"></div>
+      </section>
+
+      <!-- Profile -->
+      <section class="section" id="profile">
+</main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/officer-dashboard.js"></script>
+</body>
+</html>

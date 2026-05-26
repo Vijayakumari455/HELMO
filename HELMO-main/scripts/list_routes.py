@@ -1,0 +1,5 @@
+from server import app
+
+rules = sorted([(r.rule, ','.join(sorted(r.methods))) for r in app.url_map.iter_rules()], key=lambda x: x[0])
+for rule, methods in rules:
+    print(f"{rule} -> {methods}")

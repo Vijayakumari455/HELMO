@@ -1,0 +1,4 @@
+train: D:\3-2\mern stack project\data\train.txt
+val: D:\3-2\mern stack project\data\val.txt
+nc: 4
+names: ['with helmet', 'without helmet', 'rider', 'number plate']

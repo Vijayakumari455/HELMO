@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Video Load</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        video {
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .log {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Video Load Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Direct Video URL Load</h2>
+        <p>Try loading the detected video directly from the backend API:</p>
+        <button onclick="testDirectLoad()">Load output_12.mp4</button>
+        <video id="testVideo1" controls="controls">
+            Your browser does not support the video tag.
+        </video>
+        <div class="log" id="log1"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Upload and Detect</h2>
+        <p>Upload a video, get detection response, then load detected video:</p>
+        <input type="file" id="uploadFile" accept="video/*">
+        <button onclick="testUploadAndDetect()">Upload and Detect</button>
+        <video id="testVideo2Input" controls="controls">
+            Your browser does not support the video tag.
+        </video>
+        <p>Detected Video:</p>
+        <video id="testVideo2Output" controls="controls" crossorigin="anonymous">
+            Your browser does not support the video tag.
+        </video>
+        <div class="log" id="log2"></div>
+    </div>
+</div>
+
+<script>
+function log(elementId, message, type = 'info') {
+    const logEl = document.getElementById(elementId);
+    const timestamp = new Date().toLocaleTimeString();
+    const prefix = type === 'success' ? '✓' : type === 'error' ? '✗' : '•';
+    const entry = `[${timestamp}] ${prefix} ${message}`;
+    logEl.innerHTML += `<span class="${type}">${entry}</span>\n`;
+    logEl.scrollTop = logEl.scrollHeight;
+}
+
+function testDirectLoad() {
+    log('log1', 'Starting direct load test...');
+    const video = document.getElementById('testVideo1');
+    const url = 'http://127.0.0.1:5000/api/video/output_12.mp4';
+    
+    log('log1', `Setting video src to: ${url}`);
+    video.src = url;
+    video.crossOrigin = 'anonymous';
+    
+    video.addEventListener('loadstart', () => log('log1', 'Video loadstart event', 'info'));
+    video.addEventListener('loadedmetadata', () => log('log1', `Video metadata loaded: ${video.duration}s`, 'success'));
+    video.addEventListener('canplay', () => log('log1', 'Video canplay event - ready to play!', 'success'));
+    video.addEventListener('error', (e) => log('log1', `Video error: ${e.target.error?.message || 'Unknown'}`, 'error'));
+    
+    log('log1', 'Video element configured - attempting load...', 'info');
+}
+
+async function testUploadAndDetect() {
+    const fileInput = document.getElementById('uploadFile');
+    if (!fileInput.files[0]) {
+        log('log2', 'Please select a video file first', 'error');
+        return;
+    }
+    
+    const file = fileInput.files[0];
+    log('log2', `Selected file: ${file.name} (${(file.size/1024/1024).toFixed(2)} MB)`);
+    
+    // Show uploaded video
+    const uploadedUrl = URL.createObjectURL(file);
+    const inputVideo = document.getElementById('testVideo2Input');
+    inputVideo.src = uploadedUrl;
+    log('log2', 'Uploaded video loaded in left player');
+    
+    // Upload to backend
+    log('log2', 'Uploading to backend...');
+    const formData = new FormData();
+    formData.append('video', file);
+    
+    try {
+        const response = await fetch('http://127.0.0.1:5000/api/detect-video', {
+            method: 'POST',
+            body: formData
+        });
+        
+        log('log2', `Backend response: ${response.status}`, response.status === 200 ? 'success' : 'error');
+        
+        if (!response.ok) {
+            log('log2', `Error: ${response.statusText}`, 'error');
+            return;
+        }
+        
+        const data = await response.json();
+        log('log2', `Detections: ${data.detection_count}`, 'success');
+        log('log2', `Output video: ${data.output_video_name}`, 'success');
+        log('log2', `Annotated URL: ${data.annotated_video_url}`, 'info');
+        
+        // Load detected video
+        const outputVideo = document.getElementById('testVideo2Output');
+        outputVideo.crossOrigin = 'anonymous';
+        outputVideo.src = data.annotated_video_url;
+        
+        log('log2', 'Detected video src set, configuring event listeners...', 'info');
+        
+        outputVideo.addEventListener('loadstart', () => log('log2', 'Detected video loadstart', 'info'));
+        outputVideo.addEventListener('loadedmetadata', () => log('log2', `Detected metadata loaded: ${outputVideo.duration}s`, 'success'));
+        outputVideo.addEventListener('canplay', () => log('log2', 'Detected video ready to play!', 'success'));
+        outputVideo.addEventListener('error', (e) => log('log2', `Detected video error: ${e.target.error?.message}`, 'error'));
+        
+        log('log2', 'Setup complete - videos should load', 'success');
+        
+    } catch (err) {
+        log('log2', `Fetch error: ${err.message}`, 'error');
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <style>
+        body { font-family: monospace; background: #1a1a1a; color: #fff; padding: 20px; }
+        .box { background: #222; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        button { background: #0066ff; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 14px; border-radius: 5px; }
+        button:hover { background: #0052cc; }
+        pre { background: #111; padding: 10px; overflow-x: auto; border-left: 3px solid #0066ff; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Backend API Test</h1>
+    
+    <div class="box">
+        <h2>1. Health Check</h2>
+        <button onclick="testHealth()">Test /api/health</button>
+        <pre id="healthResult">Click button to test...</pre>
+    </div>
+
+    <div class="box">
+        <h2>2. Debug Citizens (Check MongoDB)</h2>
+        <button onclick="testCitizens()">Test /api/debug/citizens</button>
+        <pre id="citizensResult">Click button to test...</pre>
+    </div>
+
+    <div class="box">
+        <h2>3. Test Detection (With Mock Data)</h2>
+        <p>Upload a video file to test detection endpoint:</p>
+        <input type="file" id="videoFile" accept="video/*">
+        <button onclick="testDetection()">Test /api/detect-video</button>
+        <pre id="detectionResult">Click button after selecting a video...</pre>
+    </div>
+
+    <script>
+        async function testHealth() {
+            const result = document.getElementById('healthResult');
+            result.innerHTML = '⏳ Testing...';
+            try {
+                const res = await fetch('http://127.0.0.1:5000/api/health');
+                const data = await res.json();
+                result.innerHTML = '✅ SUCCESS\n' + JSON.stringify(data, null, 2);
+            } catch(err) {
+                result.innerHTML = '❌ ERROR: ' + err.message;
+            }
+        }
+
+        async function testCitizens() {
+            const result = document.getElementById('citizensResult');
+            result.innerHTML = '⏳ Testing...';
+            try {
+                const res = await fetch('http://127.0.0.1:5000/api/debug/citizens');
+                const data = await res.json();
+                result.innerHTML = '✅ SUCCESS\n' + JSON.stringify(data, null, 2);
+            } catch(err) {
+                result.innerHTML = '❌ ERROR: ' + err.message;
+            }
+        }
+
+        async function testDetection() {
+            const result = document.getElementById('detectionResult');
+            const file = document.getElementById('videoFile').files[0];
+            
+            if (!file) {
+                result.innerHTML = '❌ Please select a video file first';
+                return;
+            }
+
+            result.innerHTML = '⏳ Testing detection with ' + file.name + '...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('video', file);
+                
+                const res = await fetch('http://127.0.0.1:5000/api/detect-video', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await res.json();
+                result.innerHTML = '✅ SUCCESS (Status: ' + res.status + ')\n' + JSON.stringify(data, null, 2);
+                
+                // Specifically check detections
+                console.log('=== DETECTION RESPONSE ===');
+                console.log('Full data:', data);
+                console.log('Detections array:', data.detections);
+                console.log('Detections count:', data.detections ? data.detections.length : 'UNDEFINED');
+                
+            } catch(err) {
+                result.innerHTML = '❌ ERROR: ' + err.message;
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>

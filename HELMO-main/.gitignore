@@ -1,0 +1,51 @@
+# Virtual environments
+venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment files
+.env
+credentials.json
+
+# OS files
+.DS_Store
+
+# Editor directories
+.idea/
+.vscode/
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+
+# Build artifacts
+*.tar.gz
+*.zip
+
+# Test output
+.pytest_cache/
+.coverage
+
+# Uploaded videos, detection runs and outputs
+data/uploads/
+data/runs/
+runs/
+uploads/
+
+# Large media and model files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.weights
+*.pt
+*.pth
+
+# Temporary files
+*~
+*.swp

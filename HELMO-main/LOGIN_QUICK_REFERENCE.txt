@@ -1,0 +1,48 @@
+# 🔑 QUICK LOGIN REFERENCE
+
+## Your Login Credentials
+
+###👤 Option 1: For Video 12.mp4
+```
+Aadhaar:  123456789012
+Password: rajesh123
+Name:     Rajesh Kumar
+```
+
+### 👩 Option 2: For Video 22.mp4
+```
+Aadhaar:  987654321098
+Password: priya456
+Name:     Priya Sharma
+```
+
+---
+
+## 🌐 Where to Login
+👉 **`http://localhost:8000/citizen-login.html`**
+
+---
+
+## ⚠️ Important Notes
+
+✋ **Do NOT use any password** - these are ACTUAL passwords now!
+
+❌ Wrong password = **"Invalid Aadhaar or password"** error
+
+✅ Correct password = Full access to dashboard
+
+---
+
+## 💡 If you want to register a NEW user
+👉 Go to: `http://localhost:8000/citizen-register.html`
+
+Fill all fields with your own details and create a password!
+
+---
+
+## 🚀 Status
+- ✅ MongoDB: Running
+- ✅ Backend Server (Port 5000): Running  
+- ✅ Frontend Server (Port 8000): Running
+- ✅ Password Authentication: Active
+- ✅ Ready to use!

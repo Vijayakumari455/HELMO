@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Test</title>
+</head>
+<body>
+    <h1>Testing Dashboard Layout</h1>
+    <p>Open this in browser: <a href="http://localhost:8000/officer-dashboard.html" target="_blank">http://localhost:8000/officer-dashboard.html</a></p>
+    
+    <h2>Expected Layout:</h2>
+    <ol>
+        <li>Upload Form</li>
+        <li>Two Videos Side by Side:
+            <ul>
+                <li>LEFT: Input Video (As Uploaded)</li>
+                <li>RIGHT: Detected Video (Helmet & Plate Marks)</li>
+            </ul>
+        </li>
+        <li>Violation Details BELOW (Full Width)</li>
+    </ol>
+    
+    <h2>Test Steps:</h2>
+    <ol>
+        <li>Go to Detection Upload tab</li>
+        <li>Upload a video (12.mp4 or 22.mp4)</li>
+        <li>Check:
+            <ul>
+                <li>Left side shows original video</li>
+                <li>Right side shows detected video</li>
+                <li>Violation details appear BELOW both videos</li>
+            </ul>
+        </li>
+    </ol>
+</body>
+</html>

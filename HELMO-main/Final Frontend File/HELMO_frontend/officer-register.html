@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Officer Registration • HELMO</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="auth-bg">
+  <div class="page">
+    <div class="login-wrap">
+      <div class="login-card glass light">
+        <div class="login-top">
+          <div class="role-chip"><i class="fa-solid fa-user-shield"></i> Officer</div>
+          <a class="close-link" href="login-select.html" aria-label="Close">×</a>
+        </div>
+
+        <h1 class="login-title">Officer Registration</h1>
+        <p class="login-subtitle">Register with official credentials to access the portal.</p>
+
+        <div class="alert" id="msg" style="display:none; margin-top:1rem"></div>
+
+        <form class="login-form" data-auth="register">
+          <div class="reg-grid">
+            <div class="field">
+              <label>Full Name</label>
+              <input class="input" name="fullName" placeholder="Full name"/>
+            </div>
+
+            <div class="field">
+              <label>Officer ID</label>
+              <input class="input" name="officerId" placeholder="e.g., 5678"/>
+            </div>
+
+            <div class="field">
+              <label>Official Email</label>
+              <input class="input" type="email" name="email" placeholder="name@department.gov.in"/>
+            </div>
+
+            <div class="field">
+              <label>Mobile Number</label>
+              <input class="input" name="mobile" placeholder="10-digit number"/>
+            </div>
+
+            <div class="field">
+              <label>Aadhaar Number</label>
+              <input class="input" name="aadhaar" placeholder="12-digit Aadhaar"/>
+            </div>
+
+            <div class="field">
+              <label>Department Name</label>
+              <input class="input" name="department" placeholder="Traffic Police"/>
+            </div>
+
+            <div class="field">
+              <label>Password</label>
+              <input class="input" type="password" name="password" placeholder="Password"/>
+            </div>
+
+            <div class="field">
+              <label>Confirm Password</label>
+              <input class="input" type="password" name="confirmPassword" placeholder="Confirm Password"/>
+            </div>
+
+            <div class="field span2">
+              <label>Designation</label>
+              <input class="input" name="designation" placeholder="Traffic Officer / Inspector"/>
+            </div>
+          </div>
+
+          <button class="btn btn-green login-btn" type="submit"><i class="fa-solid fa-user-plus"></i> Register</button>
+
+          <div class="login-bottom">
+            <a class="mini" href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a class="small-link" href="officer-login.html">Back to Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/officer-auth.js"></script>
+</body>
+</html>

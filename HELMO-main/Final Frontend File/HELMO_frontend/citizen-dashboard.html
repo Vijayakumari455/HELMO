@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Citizen Dashboard • HELMO</title>
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+</head>
+<style>
+/* Page-specific overrides to keep dashboard headings and controls readable on auth-bg */
+body.auth-bg .main-head h1, body.auth-bg .main-head p { color: #ffffff !important; }
+/* Force date inputs to dark background and white text */
+#downloadFrom, #downloadTo { background: #0f1724 !important; color: #fff !important; border: 1px solid rgba(255,255,255,.06) !important; }
+#downloadFrom::-webkit-calendar-picker-indicator, #downloadTo::-webkit-calendar-picker-indicator { filter: invert(1) !important; }
+</style>
+</head>
+</head>
+<body class="auth-bg">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo logo-img"><img src="assets/images/citizen.jpg" alt="Citizen Logo"/></div>
+        <div>
+          <div class="title">Citizen Portal</div>
+          <div class="meta">HELMO</div>
+        </div>
+      </div>
+
+      <div class="nav-title">Navigation</div>
+      <nav class="nav">
+        <a href="#" data-section="overview" class="active"><i class="fa-solid fa-chart-line"></i> Overview</a>
+        <a href="#" data-section="profile"><i class="fa-solid fa-id-card"></i> Profile</a>
+        <a href="#" data-section="vehicle"><i class="fa-solid fa-motorcycle"></i> Vehicle Management</a>
+        <a href="#" data-section="rules"><i class="fa-solid fa-book-open"></i> Traffic Rules & Safety</a>
+        <a href="#" data-section="notifications"><i class="fa-solid fa-bell"></i> Notifications & Alerts <span id="notifCount" class="nav-badge" style="display:none">0</span></a>
+        <a href="#" data-section="auto-fines"><i class="fa-solid fa-bolt"></i> Automatic Fine Detection</a>
+        <a href="#" data-section="violations"><i class="fa-solid fa-history"></i> Violation History</a>
+        <a href="#" data-section="documents"><i class="fa-solid fa-folder-open"></i> Document Management</a>
+<a href="#" data-section="support"><i class="fa-solid fa-headset"></i> Support</a>
+      </nav>
+
+      <div class="logout">
+        <button class="btn secondary" data-logout style="width:100%"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+
+      <div class="footer-note"><i class="fa-solid fa-lock"></i> Protected by secure login (demo)</div>
+    </aside>
+
+    <main class="main">
+      <div class="main-head">
+        <div>
+          <h1 data-page-title>Dashboard</h1>
+          <p data-page-desc>Track safety, manage fines and keep your documents ready.</p>
+        </div>
+        <div class="user-pill">
+          <div class="avatar" data-citizen-avatar><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="name" data-name>Citizen</div>
+            <div class="sub" data-sub>Aadhaar • —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <section class="section active" id="overview">
+        <div class="kpi-grid">
+          <div class="kpi glass">
+            <div class="label">Vehicles <span class="pill good"><i class="fa-solid fa-circle-check"></i> Active</span></div>
+            <div class="value" data-kpi-vehicles>1</div>
+            <div class="hint">Registered in portal</div>
+          </div>
+          <div class="kpi glass">
+            <div class="label">Outstanding Dues <span class="pill warn"><i class="fa-solid fa-indian-rupee-sign"></i></span></div>
+            <div class="value" data-kpi-dues>1</div>
+            <div class="hint">Pending payments</div>
+          </div>
+          <div class="kpi glass">
+            <div class="label">Violations <span class="pill bad"><i class="fa-solid fa-history"></i> History</span></div>
+            <div class="value" data-kpi-violations>2</div>
+            <div class="hint">Recorded entries</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Latest Notifications</h3>
+            <p>Important updates for fines, documents and safety reminders.</p>
+            <table class="table" style="margin-top:.75rem">
+              <thead><tr><th>Status</th><th>Title</th><th>Message</th><th>Time</th><th>Action</th></tr></thead>
+              <tbody id="notifications">
+                <tr><td colspan="5" style="color:rgba(255,255,255,.65)">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card glass">
+            <h3>Safety Reminder</h3>
+            <p>Always wear an ISI-certified helmet, follow speed limits, and keep your vehicle documents up to date.</p>
+            <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem">
+              <span class="badge"><i class="fa-solid fa-helmet-safety"></i> Helmet</span>
+              <span class="badge"><i class="fa-solid fa-id-card"></i> RC</span>
+              <span class="badge"><i class="fa-solid fa-gauge-high"></i> Speed</span>
+              <span class="badge"><i class="fa-solid fa-traffic-light"></i> Signals</span>
+              <span class="badge"><i class="fa-solid fa-shield-heart"></i> First Aid</span>
+            </div>
+            <div class="alert" style="margin-top:1rem">
+              Tip: Keep a clear photo of your RC/Insurance/PUC uploaded to avoid delays during checks.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="section" id="profile">
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Citizen Details</h3>
+            <p>Update personal information and upload a profile photo (demo).</p>
+            <div style="margin-top:.8rem; display:flex; gap:1rem; align-items:center">
+              <div class="avatar" data-citizen-avatar style="width:56px;height:56px"><i class="fa-solid fa-user"></i></div>
+              <div>
+                <div style="font-weight:900; font-size:1.15rem" data-name>Citizen</div>
+                <div style="color:rgba(255,255,255,.7)" id="pf_email_view">—</div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:1rem">
+              <label>Update Photo</label>
+              <input class="input" id="citizenPhotoInput" type="file" accept="image/*" />
+              <div class="mini" style="margin-top:.35rem">Photo storage is demo-only (frontend).</div>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <h3>Profile Form</h3>
+            <div class="alert" id="profileMsg" style="display:none; margin-top:.5rem"></div>
+            <form id="profileForm">
+              <div class="form-grid">
+                <div class="span2">
+                  <label>Full Name</label>
+                  <input class="input" id="pf_name" placeholder="Full name"/>
+                </div>
+                <div class="span2">
+                  <label>Email</label>
+                  <input class="input" id="pf_email" placeholder="Email"/>
+                </div>
+                <div>
+                  <label>Mobile Number</label>
+                  <input class="input" id="pf_mobile" placeholder="+91-9876543210" type="tel"/>
+                </div>
+                <div>
+                  <label>PAN ID</label>
+                  <input class="input" id="pf_panid" placeholder="e.g., ABCDE1234F" type="text"/>
+                </div>
+                <div>
+                  <label>Age</label>
+                  <input class="input" placeholder="e.g., 24"/>
+                </div>
+                <div>
+                  <label>Gender</label>
+                  <select class="input"><option>Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+                </div>
+                <div class="span2">
+                  <label>Aadhaar Number</label>
+                  <input class="input" id="pf_aadhaar" placeholder="Aadhaar"/>
+                </div>
+                <div class="span2">
+                  <label>Address</label>
+                  <textarea class="input" rows="3" placeholder="Full address"></textarea>
+                </div>
+                <div>
+                  <label>Bank Name</label>
+                  <input class="input" placeholder="e.g., SBI"/>
+                </div>
+                <div>
+                  <label>Account Number</label>
+                  <input class="input" placeholder="e.g., 1234XXXXXX"/>
+                </div>
+                <div>
+                  <label>IFSC</label>
+                  <input class="input" placeholder="e.g., SBIN0000123"/>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+                <button class="btn secondary" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vehicle -->
+      <section class="section" id="vehicle">
+        <div class="card glass">
+          <h3>Vehicle Management</h3>
+          <p>View and add your vehicle details. Keep insurance and PUC dates current.</p>
+          <form id="vehicleForm" style="margin-top:1rem">
+            <div class="form-grid">
+              <div>
+                <label>Vehicle Number</label>
+                <input class="input" name="vehicleNumber" placeholder="e.g., TN09CD4321" required/>
+              </div>
+              <div>
+                <label>Type</label>
+                <select class="input" name="type"><option>Motorbike</option><option>Scooter</option><option>Car</option></select>
+              </div>
+              <div>
+                <label>Model</label>
+                <input class="input" name="model" placeholder="e.g., Honda Activa"/>
+              </div>
+              <div>
+                <label>Color</label>
+                <input class="input" name="color" placeholder="e.g., Red"/>
+              </div>
+              <div>
+                <label>Insurance Valid Till</label>
+                <input class="input" name="insurance" type="date"/>
+              </div>
+              <div>
+                <label>PUC Valid Till</label>
+                <input class="input" name="puc" type="date"/>
+              </div>
+            </div>
+            <div style="margin-top:.65rem">
+              <button class="btn secondary" type="submit"><i class="fa-solid fa-plus"></i> Add Vehicle</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card glass" style="margin-top:1rem">
+          <h3>Your Vehicles</h3>
+          <table class="table" style="margin-top:.75rem">
+            <thead><tr><th>Vehicle No</th><th>Type</th><th>Model</th><th>Color</th><th>Insurance</th><th>PUC</th></tr></thead>
+            <tbody id="vehicleTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Rules -->
+      <section class="section" id="rules">
+        <div class="grid2">
+          <div class="card glass">
+            <h3><i class="fa-solid fa-gavel"></i> Traffic Rules</h3>
+            <ul style="margin:.2rem 0 0; color:rgba(255,255,255,.78); line-height:1.7">
+              <li>Always wear an ISI-certified helmet while riding (rider + pillion where applicable).</li>
+              <li>Carry valid documents: RC, Insurance, PUC, DL.</li>
+              <li>Obey speed limits and lane discipline; avoid dangerous overtaking.</li>
+              <li>Stop at red lights and follow traffic signals and road signs.</li>
+              <li>No mobile phone usage while riding/driving; use hands-free only if legal.</li>
+              <li>Do not ride under influence of alcohol or drugs.</li>
+              <li>Use indicators and mirrors; give right of way to pedestrians.</li>
+            </ul>
+          </div>
+          <div class="card glass">
+            <h3><i class="fa-solid fa-heart-pulse"></i> Safety Guidelines</h3>
+            <ul style="margin:.2rem 0 0; color:rgba(255,255,255,.78); line-height:1.7">
+              <li>Wear reflective gear at night; keep headlights functional.</li>
+              <li>Maintain safe following distance; avoid sudden braking.</li>
+              <li>Check tyre pressure, brakes, and indicators regularly.</li>
+              <li>Keep a basic first-aid kit and emergency contacts updated.</li>
+              <li>Prefer certified helmets; replace after major impact.</li>
+              <li>In rain: slow down, avoid sharp turns, keep visor clear.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="section" id="notifications">
+        <div class="card glass">
+          <h3>Notifications & Alerts</h3>
+          <p>Messages related to your profile, fines and documents.</p>
+          <table class="table" style="margin-top:.75rem">
+            <thead><tr><th>Status</th><th>Title</th><th>Message</th><th>Time</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Automatic Fine Detection -->
+      <section class="section" id="auto-fines">
+        <div class="card glass">
+          <h3><i class="fa-solid fa-bolt"></i> Automatic Fine Detection - Most Recent</h3>
+          <p>Recently detected fines from traffic monitoring. These appear instantly when detected at traffic signals.</p>
+          <table class="table" style="margin-top:.75rem">
+            <thead><tr><th>Detection Time</th><th>Plate</th><th>Violation Type</th><th>Amount</th><th>Status</th><th>Video Evidence</th><th>Action</th></tr></thead>
+            <tbody id="autoFinesBody">
+              <tr><td colspan="7" style="color:rgba(255,255,255,.65)"><i class="fa-solid fa-spinner"></i> Loading detected fines...</td></tr>
+            </tbody>
+          </table>
+          <div class="mini" style="margin-top:.75rem">
+            <i class="fa-solid fa-info-circle"></i> When a helmet violation is detected by the traffic officer system, it appears here instantly with date, time, and video evidence.
+          </div>
+        </div>
+      </section>
+
+      <!-- Violations -->
+      <section class="section" id="violations">
+        <div class="card glass">
+          <h3><i class="fa-solid fa-history"></i> Violation History - Past Detections</h3>
+          <p>Complete history of all violations including helmet infractions. Shows all detections from traffic monitoring system.</p>
+          
+          <div style="display: flex; gap: 0.5rem; align-items:center; margin-top: 1rem; margin-bottom: 1rem;">
+            <label style="font-size:0.9rem;color:rgba(255,255,255,.75);">From:</label>
+            <input type="date" id="downloadFrom" style="padding:.45rem;border-radius:6px;background:#0f1724;color:#fff;border:1px solid rgba(255,255,255,.04)" />
+            <label style="font-size:0.9rem;color:rgba(255,255,255,.75);">To:</label>
+            <input type="date" id="downloadTo" style="padding:.45rem;border-radius:6px;background:#0f1724;color:#fff;border:1px solid rgba(255,255,255,.04)" />
+            <button class="btn" id="downloadViolationsBtn" type="button" onclick="downloadViolationHistory()">
+              <i class="fa-solid fa-download"></i> Download as CSV
+            </button>
+            <div id="downloadStatus" style="display: none; padding: 0.6rem 1rem; background: rgba(74, 222, 128, 0.2); border-radius: 8px; color: #4ade80; font-size: 0.9rem;">
+              <i class="fa-solid fa-check-circle"></i> Download complete!
+            </div>
+          </div>
+          
+          <table class="table" style="margin-top:.75rem">
+            <thead><tr><th>Detection Date & Time</th><th>Violation Type</th><th>Plate Number</th><th>Fine Amount</th><th>Status</th><th>Video Evidence</th><th>Action</th></tr></thead>
+            <tbody id="violationsHistoryBody">
+              <tr><td colspan="7" style="color:rgba(255,255,255,.65)"><i class="fa-solid fa-spinner"></i> Loading violation history...</td></tr>
+            </tbody>
+          </table>
+          <div class="mini" style="margin-top:.75rem">
+            <i class="fa-solid fa-info-circle"></i> All violations are automatically recorded when helmet is not detected during traffic monitoring. Older violations appear in history after most recent ones are paid or acknowledged.
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Evidence Modal -->
+      <div id="evidenceModal" class="modal" style="display:none">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog glass" style="max-width:900px; margin:4rem auto;">
+          <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center">
+            <h3 style="margin:0">Video Evidence</h3>
+            <button id="evidenceClose" class="btn secondary" style="padding:.3rem .6rem">Close</button>
+          </div>
+          <div class="modal-body" style="padding:1rem">
+            <video id="evidenceVideo" controls preload="auto" style="width:100%; height:auto; background:#000;" crossorigin="anonymous"></video>
+            <div id="evidenceMsg" class="mini" style="margin-top:.6rem; color:rgba(255,255,255,.7)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <section class="section" id="documents">
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Upload Documents</h3>
+            <p>Upload Aadhaar and vehicle documents like RC, Insurance and PUC.</p>
+            <form id="docForm" style="margin-top:1rem">
+              <div class="field">
+                <label>Document Type</label>
+                <select class="input" name="docType">
+                  <option>Aadhaar</option>
+                  <option>RC Book</option>
+                  <option>Insurance</option>
+                  <option>PUC</option>
+                  <option>Driving License</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Choose File</label>
+                <input class="input" type="file" name="docFile" />
+              </div>
+              <button class="btn secondary" type="submit"><i class="fa-solid fa-upload"></i> Upload Document</button>
+            </form>
+            <div class="mini" style="margin-top:.75rem">Frontend-only demo. Backend later can store files securely.</div>
+          </div>
+
+          <div class="card glass">
+            <h3>Your Documents</h3>
+            <table class="table" style="margin-top:.75rem">
+              <thead><tr><th>Type</th><th>Filename</th><th>Uploaded</th><th>Preview</th><th>Status</th></tr></thead>
+              <tbody id="docTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+<!-- Support -->
+      <section class="section" id="support">
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Raise a Support Ticket</h3>
+            <p>If you face any issues, raise a support ticket.</p>
+            <form id="supportForm" style="margin-top:1rem">
+              <div class="field">
+                <label>Subject</label>
+                <input class="input" placeholder="e.g., Unable to upload RC"/>
+              </div>
+              <div class="field">
+                <label>Message</label>
+                <textarea class="input" rows="4" placeholder="Describe your issue…"></textarea>
+              </div>
+              <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Ticket</button>
+            </form>
+            <div class="mini" style="margin-top:.75rem">You can also contact your local traffic helpdesk for urgent matters.</div>
+          </div>
+
+          <div class="card glass">
+            <h3>Common Help</h3>
+            <ul style="margin:.2rem 0 0; color:rgba(255,255,255,.78); line-height:1.8">
+              <li>Keep Aadhaar & email accurate for alerts.</li>
+              <li>Ensure uploaded documents are clear and readable.</li>
+              <li>Check dues section for pending fines.</li>
+              <li>If login fails, use Forgot Password or re-check Aadhaar.</li>
+            </ul>
+            <div class="mini" style="margin-top:1rem">This portal is designed to be fully responsive for mobile, tablet and desktop.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/citizen-dashboard.js"></script>
+</body>
+</html>
